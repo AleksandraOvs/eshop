@@ -1,0 +1,23 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 2,
+  "name": "my-custom-blocks/posts-slider",
+  "title": "Posts Slider",
+  "category": "widgets",
+  "icon": "slides",
+  "description": "Блок-слайдер с записями",
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./editor.css",
+  "style": "file:./style.css",
+  "render": "file:./render.php",
+  "attributes": {
+    "showCategories": {
+      "type": "boolean",
+      "default": false
+    },
+    "postIDs": {
+      "type": "string",
+      "default": ""
+    }
+  }
+}

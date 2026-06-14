@@ -1,0 +1,21 @@
+{
+  "apiVersion": 2,
+  "name": "my-custom-blocks/categories-slider",
+  "title": "My Categories Slider",
+  "category": "widgets",
+  "icon": "categories",
+  "editorScript": "file:./index.js",
+  "attributes": {
+    "categoryIds": {
+      "type": "string"
+    },
+    "parentOnly": {
+      "type": "boolean",
+      "default": false
+    },
+    "order": {
+      "type": "string",
+      "default": "name"
+    }
+  }
+}

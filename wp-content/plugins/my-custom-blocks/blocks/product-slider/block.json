@@ -1,0 +1,26 @@
+{
+  "name": "my-custom-blocks/product-slider",
+  "title": "Product Slider",
+  "category": "widgets",
+  "icon": "products",
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php",
+  "attributes": {
+    "productIds": {
+      "type": "string",
+      "default": ""
+    },
+    "categories": {
+      "type": "string",
+      "default": ""
+    },
+    "tags": {
+      "type": "string",
+      "default": ""
+    },
+    "order": {
+      "type": "string",
+      "default": "date"
+    }
+  }
+}

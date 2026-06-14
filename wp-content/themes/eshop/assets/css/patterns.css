@@ -1,0 +1,331 @@
+/*------------------
+HERO SLIDER
+--------------------*/
+.swiper.--hero-slider {
+    max-height: 550px;
+    height: 70vh;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    margin: 0;
+}
+
+.wp-block-columns.swiper .swiper-wrapper {
+    width: 100%;
+    height: 100%;
+}
+
+.wp-block-group.swiper-slide.hero-slider__slide h1 {
+    margin-bottom: 20px;
+}
+
+.wp-block-columns.swiper.--hero-slider .slider-pagination {
+    position: absolute;
+    bottom: 20px;
+}
+
+.wp-block-group.swiper-slide figure {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: 0;
+}
+
+.wp-block-group.swiper-slide figure>a {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.wp-block-group.swiper-slide.hero-slider__slide>.wp-block-columns {
+    position: relative;
+    z-index: 5;
+}
+
+.wp-block-group.swiper-slide figure img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.slider-pagination.swiper-pagination {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    padding: 0 40px;
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+.swiper-pagination {
+    display: flex;
+    gap: 10px;
+}
+
+.swiper .swiper-pagination-bullet {
+    opacity: .5;
+    background: var(--theme-color-secondary);
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    height: 5px;
+    width: 5px;
+    transition: all .5s linear;
+}
+
+.swiper .swiper-pagination-bullet.swiper-pagination-bullet-active {
+    width: 45px;
+    opacity: 1;
+    background: #fff;
+    border-radius: 20px;
+}
+
+.sliders-controls {
+    z-index: 5;
+    position: absolute;
+    display: flex;
+    gap: 20px;
+    right: 40px;
+    bottom: 20px;
+}
+
+.swiper-button-prev::after,
+.swiper-button-next::after {
+    content: none;
+}
+
+.swiper-button-prev,
+.swiper-button-next {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    padding: 10px;
+    left: unset;
+    right: unset;
+    top: unset;
+    border-radius: 3px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, .3);
+    transition: all .5s linear;
+}
+
+.swiper-button-prev:hover,
+.swiper-button-next:hover {
+    background: rgba(0, 0, 0, .5);
+    backdrop-filter: blur(10px);
+    -moz-backdrop-filter: blur(10px);
+    -o-backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid transparent;
+}
+
+.swiper-button-prev svg,
+.swiper-button-next svg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+.swiper.--hero-slider:hover .sliders-controls {
+    opacity: 1;
+}
+
+.wp-block-group.swiper-slide.hero-slider__slide {
+    background-color: var(--theme-color-black);
+    display: flex;
+    align-items: flex-start;
+}
+
+@media (max-width:992px) {
+    .wp-block-group.swiper-slide.hero-slider__slide {
+        padding-top: 70px;
+    }
+}
+
+@media (max-width: 768px) {
+    .wp-block-group.swiper-slide figure img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: bottom right;
+    }
+
+    .swiper.--hero-slider {
+        max-height: 550px;
+        height: 80vh;
+    }
+
+    .wp-block-group.swiper-slide.hero-slider__slide.p4 {
+        padding: 2em;
+    }
+}
+
+/*------------------
+end of HERO SLIDER
+--------------------*/
+
+
+/*------------------
+BANNERS SLIDER
+--------------------*/
+
+.wp-block-columns.swiper.--banners-slider {
+    margin: 0;
+    height: 400px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.wp-block-columns.swiper.--banners-slider .swiper-pagination {
+    position: relative;
+    top: unset;
+    bottom: unset;
+    height: auto;
+    width: 100%;
+    justify-content: center;
+}
+
+/*------------------
+end of BANNERS SLIDER
+--------------------*/
+
+/*------------------
+PICS SLIDER
+--------------------*/
+.pics-slider.swiper {
+    width: 100%;
+    overflow: visible;
+}
+
+.pics-slider .swiper-slide {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.pics-slider img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.pics-slider h3 {
+    margin: 0;
+    font-size: 1rem;
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-size: 36px;
+    text-align: left;
+    font-weight: 700;
+}
+
+
+.swiper-slide.pics-slide {
+    height: 420px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 25px;
+    transition: all .5s linear;
+}
+
+.swiper-slide.pics-slide>a {
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+.swiper-slide.pics-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    margin: 0;
+}
+
+.swiper.pics-slider .swiper-wrapper {
+    display: flex;
+    gap: 2em;
+    flex-wrap: wrap !important;
+}
+
+.swiper.pics-slider .swiper-wrapper .pics-slide {
+    width: calc(100% / 2 - 1em);
+    transition: transform .3s cubic-bezier(0, 0, 0.5, 1);
+    flex-basis: unset;
+}
+
+.wp-block-column.swiper-slide.pics-slide figure {
+    width: 100%;
+    height: 100%;
+    margin-bottom: 0;
+}
+
+.swiper.pics-slider .swiper-wrapper .pics-slide:hover {
+    transform: scale(1.0161);
+}
+
+.swiper.pics-slider .swiper-wrapper .pics-slide:first-child {
+    width: 100%;
+}
+
+.pics-slider .swiper-pagination {
+    display: none;
+}
+
+@media (max-width: 1024px) {
+    .swiper.pics-slider .swiper-wrapper {
+        display: flex;
+        gap: unset;
+        flex-wrap: nowrap;
+    }
+
+    .swiper-slide.pics-slide {
+        height: 350px;
+        background: var(--theme-color-black);
+    }
+
+    .pics-slider .swiper-pagination {
+        display: flex;
+        position: relative;
+        margin-top: 30px;
+        justify-content: center;
+    }
+
+    .pics-slider h3 {
+        font-size: 32px;
+        width: 80%;
+    }
+
+    .swiper.pics-slider .swiper-wrapper {
+        display: flex;
+        gap: unset;
+        flex-wrap: nowrap !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .swiper-slide.pics-slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: right;
+        margin: 0;
+        transform: translateY(50px);
+    }
+
+}
+
+/*------------------
+and of PICS SLIDER
+--------------------*/

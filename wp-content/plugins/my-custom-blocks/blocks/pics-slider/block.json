@@ -1,0 +1,21 @@
+{
+  "apiVersion": 2,
+  "name": "my-custom-blocks/pics-slider",
+  "title": "Слайдер изображений",
+  "category": "widgets",
+  "icon": "images-alt2",
+  "description": "Слайдер с изображениями и ссылками",
+
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./editor.css",
+  "style": "file:./frontend.css",
+
+  "attributes": {
+    "items": {
+      "type": "array",
+      "default": []
+    }
+  },
+
+  "render": "file:./render.php"
+}

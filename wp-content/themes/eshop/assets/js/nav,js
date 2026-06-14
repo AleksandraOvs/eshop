@@ -1,0 +1,248 @@
+
+// document.addEventListener("DOMContentLoaded", function () {
+//     // === Мобильное меню ===
+//     const body = document.body;
+//     const menu = document.querySelector(".mobile-menu");
+//     const burger = document.querySelector(".cat-menu-toggle");
+//     document.addEventListener("click", function (e) {
+//         if (burger && e.target.closest(".cat-menu-toggle")) {
+//             e.stopPropagation();
+//             burger.classList.toggle("active");
+//             if (menu) menu.classList.toggle("active");
+//             body.classList.toggle("_fixed");
+//             return;
+//         }
+//         if (menu && e.target.closest(".mobile-menu .main-navigation a")) {
+//             if (burger) burger.classList.remove("active");
+//             menu.classList.remove("active");
+//             body.classList.remove("_fixed");
+//             return;
+//         }
+//         if (menu && !e.target.closest(".mobile-menu") && burger) {
+//             burger.classList.remove("active");
+//             menu.classList.remove("active");
+//             body.classList.remove("_fixed");
+//         }
+//     });
+
+//     // === Подменю (оба типа дропдаунов) ===
+//     const menuItems = document.querySelectorAll(".menu-item-has-children");
+
+//     function isDesktop() {
+//         return window.innerWidth >= 992;
+//     }
+
+//     menuItems.forEach(item => {
+//         const link = item.querySelector(":scope > a");
+
+//         // ищем оба варианта dropdown
+//         const dropdown =
+//             item.querySelector(":scope > .dropdown-menu") ||
+//             item.querySelector(":scope > .menu-categories__wrapper");
+
+//         if (!link || !dropdown) return;
+
+//         // --- КЛИК (мобилка) ---
+//         link.addEventListener("click", e => {
+//             if (isDesktop()) return;
+
+//             const isOpen = dropdown.classList.contains("show");
+
+//             if (!isOpen) {
+//                 e.preventDefault();
+
+//                 closeAllDropdowns();
+
+//                 dropdown.classList.add("show");
+//                 body.classList.add("fixed");
+//             }
+//         });
+
+//         // --- HOVER (десктоп) ---
+//         item.addEventListener("mouseenter", () => {
+//             if (!isDesktop()) return;
+
+//             closeAllDropdowns();
+//             dropdown.classList.add("show");
+//         });
+
+//         item.addEventListener("mouseleave", () => {
+//             if (!isDesktop()) return;
+
+//             dropdown.classList.remove("show");
+//         });
+//     });
+
+//     // === Закрытие всех ===
+//     function closeAllDropdowns() {
+//         document
+//             .querySelectorAll(".dropdown-menu.show, .menu-categories__wrapper.show")
+//             .forEach(el => el.classList.remove("show"));
+//     }
+
+//     // --- Клик вне ---
+//     document.addEventListener("click", e => {
+//         if (isDesktop()) return;
+
+//         menuItems.forEach(item => {
+//             if (!item.contains(e.target)) {
+//                 const dropdown =
+//                     item.querySelector(":scope > .dropdown-menu") ||
+//                     item.querySelector(":scope > .menu-categories__wrapper");
+
+//                 if (dropdown) dropdown.classList.remove("show");
+//             }
+//         });
+
+//         if (!document.querySelector(".dropdown-menu.show, .menu-categories__wrapper.show")) {
+//             body.classList.remove("fixed");
+//         }
+//     });
+// });
+
+// // === 2 уровень меню (новая div-структура) ===
+
+// const subMenuItems = document.querySelectorAll(
+//     ".menu-categories__wrapper .menu-item.level-1"
+// );
+
+// function isDesktop() {
+//     return window.innerWidth >= 992;
+// }
+
+// // ======================
+// // HELPERS
+// // ======================
+
+// // ❗ закрыть все
+// function resetSubMenus() {
+//     document.querySelectorAll(".sub-menu-block.show")
+//         .forEach(el => el.classList.remove("show"));
+
+//     document.querySelectorAll(".menu-item.level-1.active")
+//         .forEach(el => el.classList.remove("active"));
+// }
+
+// // ❗ открыть конкретный
+// function openSubMenu(item) {
+//     const subMenu = item.querySelector(":scope > .sub-menu-block");
+//     if (!subMenu) return;
+
+//     resetSubMenus();
+
+//     subMenu.classList.add("show");
+//     item.classList.add("active");
+// }
+
+// // ======================
+// // INITIAL STATE
+// // ======================
+// function setDefaultActiveSubMenu() {
+//     if (!isDesktop()) return;
+
+//     const firstItem = document.querySelector(
+//         ".menu-categories__wrapper .menu-item.level-1"
+//     );
+
+//     if (firstItem) {
+//         openSubMenu(firstItem);
+//     }
+// }
+
+// setDefaultActiveSubMenu();
+
+// // ======================
+// // DESKTOP (HOVER)
+// // ======================
+// subMenuItems.forEach(item => {
+//     const link = item.querySelector(":scope > a");
+//     const subMenu = item.querySelector(":scope > .sub-menu-block");
+
+//     if (!link || !subMenu) return;
+
+//     let timeout;
+
+//     item.addEventListener("mouseenter", () => {
+//         if (!isDesktop()) return;
+
+//         clearTimeout(timeout);
+//         openSubMenu(item);
+//     });
+
+//     const wrapper = document.querySelector(".menu-categories__wrapper");
+
+//     if (wrapper) {
+//         let timeout;
+
+//         item.addEventListener("mouseenter", () => {
+//             if (!isDesktop()) return;
+
+//             openSubMenu(item);
+//         });
+
+//         wrapper.addEventListener("mouseleave", () => {
+//             if (!isDesktop()) return;
+
+//             timeout = setTimeout(() => {
+//                 resetSubMenus();
+//             }, 150);
+//         });
+
+//         wrapper.addEventListener("mouseenter", () => {
+//             clearTimeout(timeout);
+//         });
+//     }
+
+//     // ======================
+//     // MOBILE (CLICK)
+//     // ======================
+//     link.addEventListener("click", e => {
+//         if (isDesktop()) return;
+
+//         const isActive = item.classList.contains("active");
+
+//         if (!isActive) {
+//             e.preventDefault();
+//             openSubMenu(item);
+//         } else {
+//             resetSubMenus();
+//         }
+//     });
+// });
+
+// // ======================
+// // CLICK OUTSIDE (mobile)
+// // ======================
+// document.addEventListener("click", e => {
+//     if (isDesktop()) return;
+
+//     if (!e.target.closest(".menu-categories__wrapper")) {
+//         resetSubMenus();
+//     }
+// });
+
+// // ======================
+// // CAT MENU TOGGLE
+// // ======================
+
+// const btn = document.querySelector('.cat-menu-toggle');
+
+// const topOpen = document.getElementById('globalnav-anim-menutrigger-bread-top-open');
+// const topClose = document.getElementById('globalnav-anim-menutrigger-bread-top-close');
+
+// const bottomOpen = document.getElementById('globalnav-anim-menutrigger-bread-bottom-open');
+// const bottomClose = document.getElementById('globalnav-anim-menutrigger-bread-bottom-close');
+
+// let isOpen = false;
+
+// btn.addEventListener('click', () => {
+//     if (!isOpen) {
+//         topOpen.beginElement();
+//         bottomOpen.beginElement();
+//     } else {
+//         topClose.beginElement();
+//         bottomClose.beginElement();
+//     }
+
+//     isOpen = !isOpen;
+// });

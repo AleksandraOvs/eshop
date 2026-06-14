@@ -1,0 +1,30 @@
+{
+  "name": "my-custom-blocks/recently-viewed-products",
+  "title": "Recently viewed",
+  "category": "widgets",
+  "icon": "products",
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php",
+  "attributes": {
+    "productIds": {
+      "type": "string",
+      "default": ""
+    },
+    "categories": {
+      "type": "string",
+      "default": ""
+    },
+    "tags": {
+      "type": "string",
+      "default": ""
+    },
+    "order": {
+      "type": "string",
+      "default": "date"
+    }
+  },
+  "limit": {
+    "type": "number",
+    "default": 3
+  }
+}

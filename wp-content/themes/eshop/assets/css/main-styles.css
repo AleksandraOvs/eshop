@@ -1,0 +1,270 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+}
+
+body._fixed {
+    overflow: hidden;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+h1,
+h2 {
+    font-family: var(--font-heading);
+    color: #fff;
+}
+
+h1 {
+    font-size: 50px;
+    margin: 0;
+    margin-bottom: 40px;
+}
+
+h2 {
+    font-size: 24px;
+    margin: 0;
+    margin-bottom: 40px;
+    line-height: 140%;
+}
+
+h3 {
+    font-size: 16px;
+    font-family: var(--font-body);
+    font-weight: 400;
+    margin: 0;
+}
+
+.hover-effect {
+    transition: transform .3s cubic-bezier(0, 0, 0.5, 1);
+}
+
+.hover-effect:hover {
+    transform: scale(1.0161);
+}
+
+.hover-effect-bright {
+    transition: transform .3s cubic-bezier(0, 0, 0.5, 1);
+}
+
+.hover-effect-bright:hover {
+    filter: brightness(1.05);
+}
+
+.hover-effect-top {
+    transition: transform .3s cubic-bezier(0, 0, 0.5, 1);
+}
+
+.hover-effect-top:hover {
+    transform: translateY(-5px);
+}
+
+.hover-effect-scale {
+    transition: transform .3s cubic-bezier(0, 0, 0.5, 1);
+}
+
+.hover-effect-scale:hover {
+    transform: scale(1.02);
+}
+
+
+.button,
+.accent {
+    font-family: var(--font-accent);
+}
+
+.block-editor-iframe__container {
+    background: var(--theme-color-black);
+}
+
+.container,
+.editor-styles-wrapper {
+    width: 100%;
+    padding: 0 40px;
+    max-width: 1440px;
+    margin: 0 auto;
+    overflow-x: hidden;
+}
+
+a {
+    color: #fff;
+    text-decoration: none;
+    transition: all .5s linear
+}
+
+a:hover {
+    color: var(--theme-color-accent);
+}
+
+.wp-block-button a.wp-block-button__link,
+a.button {
+    background: var(--theme-color-accent);
+    color: #fff;
+    border-radius: 20px;
+    transition: all .5s linear;
+    padding: 7px 10px;
+    font-weight: 600;
+    display: block;
+    margin-top: 20px;
+}
+
+.wp-block-buttons .wp-block-button a.wp-block-button__link:hover,
+a.button:hover {
+    background: #fff;
+    color: var(--theme-color-black);
+}
+
+ul {
+    padding: 0;
+    margin: 0;
+    list-style-position: inside;
+}
+
+p {
+    margin: 0;
+}
+
+p.wp-block-paragraph {
+    margin-bottom: 1em;
+}
+
+.justify-center {
+    justify-content: center;
+}
+
+.bradius25 {
+    overflow: hidden;
+    border-radius: 25px;
+}
+
+.p4 {
+    padding: 4em;
+}
+
+/*breadcrumbs*/
+
+.breadcrumbs__list {
+    font-size: 13px;
+    color: var(--theme-color-secondary);
+    transition: all .5s linear;
+}
+
+.breadcrumbs__list a:hover {
+    color: #fff;
+}
+
+.breadcrumbs__list a,
+.breadcrumbs__list>ul {
+    display: inline-block;
+}
+
+.breadcrumbs__list {
+    padding: 15px 0;
+}
+
+/*page content*/
+.page-content {
+    margin-top: 50px;
+}
+
+.site-page._front-page .page-content {
+    margin-top: 0;
+}
+
+h1.post-title {
+    font-size: 28px;
+    margin-bottom: 1em;
+}
+
+.single-description {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1.5em;
+    font-size: 13px;
+    color: var(--theme-color-secondary);
+}
+
+.sd-views {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+
+.page-content p {
+    margin-bottom: 1em;
+}
+
+.wp-block-image.size-full img {
+    width: 100%;
+    height: 100%;
+}
+
+figure.wp-block-image.size-full img {
+    max-width: 100%;
+    width: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.wp-block-post-author {
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row-reverse;
+    gap: 20px;
+    width: 70%;
+    margin-right: 0;
+    margin-left: auto;
+}
+
+.wp-block-list {
+    margin-top: 20px;
+}
+
+.list-style-none li {
+    list-style: none;
+    line-height: 160%;
+}
+
+.wp-block-column p:not(:first-child) {
+    margin-top: 15px;
+}
+
+.wp-block-post-author__avatar {
+    margin-right: 0;
+    overflow: hidden;
+    border-radius: 100%;
+}
+
+.wp-block-post-author__avatar img {
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+
+    .container,
+    .editor-styles-wrapper {
+        width: 100%;
+        padding: 0 16px;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .container,
+    .editor-styles-wrapper {
+        width: 100%;
+        padding: 0 15px;
+    }
+
+    h1 {
+        font-size: 36px;
+    }
+
+}
